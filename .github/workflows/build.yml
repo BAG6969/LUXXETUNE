@@ -1,0 +1,49 @@
+
+name: Build LUXXETUNE installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    steps:
+      - name: Download source code
+        uses: actions/checkout@v4
+
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+
+      - name: Configure JUCE project
+        run: cmake -S . -B build -A x64
+
+      - name: Compile LUXXETUNE VST3
+        run: cmake --build build --config Release --parallel 2
+
+      - name: Verify VST3 plugin
+        shell: pwsh
+        run: |
+          $plugin = "build/LUXXETUNE_artefacts/Release/VST3/LUXXETUNE.vst3"
+          if (!(Test-Path $plugin)) {
+            throw "LUXXETUNE VST3 was not generated!"
+          }
+          Write-Host "VST3 plugin successfully generated."
+
+      - name: Build Windows installer
+        run: |
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\LUXXETUNE.iss
+
+      - name: Upload LUXXETUNE installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUXXETUNE_Setup
+          path: installer/Output/LUXXETUNE_Setup.exe
+          if-no-files-found: error
+          retention-days: 30
