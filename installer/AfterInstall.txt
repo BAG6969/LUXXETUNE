@@ -1,0 +1,13 @@
+LUXXETUNE is installed in:
+  C:\Program Files\Common Files\VST3\LUXXETUNE.vst3
+
+To use it in FL Studio:
+  1. Open FL Studio -> Options -> Manage plugins
+  2. Click "Find installed plugins" (with "Verify plugins" ticked)
+  3. Add LUXXETUNE to a mixer insert slot, or search for it in the plugin picker.
+
+Tips:
+  - Latency is about 22 ms and is reported to FL Studio for automatic compensation.
+    For live recording, monitor through a dry/direct path and use the tuned track on playback.
+  - For MIDI TARGET mode, route a piano-roll/MIDI Out channel to the plugin
+    (FL Studio: plugin wrapper settings -> MIDI -> input port).
